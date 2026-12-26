@@ -1,0 +1,38 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="-310 -280 620 560">
+ <defs>
+  <radialGradient id="halo"><stop stop-color="#00c6ff" stop-opacity=".43"/><stop offset="1" stop-color="#0065ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="edge"><stop stop-color="#1671bb"/><stop offset=".05" stop-color="#112e61"/><stop offset=".47" stop-color="#074e89"/><stop offset=".5" stop-color="#64edff"/><stop offset=".54" stop-color="#1163bb"/><stop offset=".96" stop-color="#0a2851"/><stop offset="1" stop-color="#39ceff"/></linearGradient>
+  <linearGradient id="face" x2=".7" y2="1"><stop stop-color="#174b85"/><stop offset=".54" stop-color="#091d40"/><stop offset="1" stop-color="#0a4273"/></linearGradient>
+  <linearGradient id="ice" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#65ebff"/><stop offset="1" stop-color="#129cff"/></linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+  <pattern id="grid" width="60" height="34" patternUnits="userSpaceOnUse"><path d="M0 0L60 34M0 34L60 0" stroke="#38baff" opacity=".18" fill="none"/></pattern>
+  <path id="plate" d="M-180 -12L-22 -103Q0 -115 22 -103L180 -12Q201 0 180 12L22 103Q0 115 -22 103L-180 12Q-201 0 -180 -12Z"/>
+  <g id="layer">
+   <use href="#plate" y="18" fill="#03bfff" filter="url(#glow)"/>
+   <path d="M-190.5 0V15Q-191 21 -180 27L-22 118Q0 130 22 118L180 27Q191 21 190.5 15V0Z" fill="url(#edge)" stroke="#53caff"/>
+   <use href="#plate" fill="url(#face)" stroke="#76eaff" stroke-width="2"/>
+   <use href="#plate" fill="url(#grid)" transform="scale(.92)" stroke="#3581ab"/>
+   <path d="M-143 44l33 19m5 3 8 5m5 3 8 5M145 42l-28 16" stroke="#adffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="wire" stroke="#289ce0" fill="none">
+   <path d="M-130 74l-83 47h-54m139-67-86 49h-70m211 0-92 53v32l-57 32M-155 40l-66 37h-38l-32-18"/>
+   <g fill="#73eaff"><circle cx="-267" cy="121" r="3"/><circle cx="-214" cy="103" r="3"/><circle cx="-165" cy="173" r="3"/><circle cx="-259" cy="77" r="3"/></g>
+  </g>
+  <g id="flutter">
+   <path d="M-79 8L20-91H79L-49 38Z" fill="url(#ice)"/>
+   <path d="M-38 49L-8 19 65 92H6Z" fill="#1686ff"/>
+   <path d="M-38 49L20-9H79L-8 79Z" fill="url(#ice)"/>
+   <path d="M-38 49L-8 19 22 49-8 79Z" fill="#22beff"/>
+  </g>
+ </defs>
+ <circle r="280" fill="url(#halo)"/>
+ <g opacity=".67"><use href="#wire"/><use href="#wire" transform="scale(-1 1)"/><use href="#wire" transform="scale(1 -1)"/><use href="#wire" transform="scale(-1)"/></g>
+ <g stroke="#52ccff" stroke-dasharray="4 7" opacity=".55"><path d="M0 -257V225M-191 -145V155M191 -145V155"/></g>
+ <use href="#layer" y="72"/><use href="#layer" y="8"/><use href="#layer" y="-56"/>
+ <g transform="translate(0 -103) skewY(-9)">
+  <use href="#flutter" filter="url(#glow)"/>
+  <use href="#flutter" x="7" y="5" opacity=".55"/>
+  <use href="#flutter" stroke="#c3faff" stroke-width=".8"/>
+ </g>
+ <path d="M-233 -39h14m-7-7v14M117 -196h12m-6-6v12M204 167h12m-6-6v12M-89 208h10m-5-5v10" stroke="#7ce6ff" stroke-width="2"/>
+</svg>

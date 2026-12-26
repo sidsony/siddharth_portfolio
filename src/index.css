@@ -1,0 +1,95 @@
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #080e19;
+  color: #f1f6ff;
+  --blue: #52caff;
+  --line: #233146;
+  --muted: #a5b4ca;
+  --lime: #c8ff45;
+  --mono: Consolas, monospace;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+a { color: inherit; text-decoration: none }
+a:hover { color: var(--blue) }
+main { width: min(86%, 1180px); margin: auto }
+nav, .links, .brand, .actions, .actions a, .status, .social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+nav { justify-content: space-between; height: 86px; font-size: 15px; border-bottom: 1px solid var(--line) }
+.brand { font-weight: 700; font-size: 19px; letter-spacing: -.6px }
+.brand span { font: bold 25px var(--mono); color: var(--blue); letter-spacing: -3px; margin-right: 4px }
+.links, .social { gap: 36px; color: #c4d1e4 }
+.contact, .actions a { border: 1px solid #354760; border-radius: 8px; padding: 10px 19px; font-weight: 600 }
+.contact { color: var(--blue); border-color: #327499 }
+.contact:hover, .actions a:hover { background: #163659 }
+.hero {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  padding: clamp(48px,5vw,80px) 0;
+  position: relative;
+  isolation: isolate;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 -7vw 0 20%;
+  background: linear-gradient(#23385366 1px,transparent 1px),linear-gradient(90deg,#23385366 1px,transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 48% 62% at 65% 50%,black,transparent);
+  z-index: -1;
+}
+.chip { width: 112%; margin: -6%; z-index: -1 }
+.status { font: 14px var(--mono); color: #65e8bf; margin-bottom: 24px }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: #50ecb5; box-shadow: 0 0 0 5px #38efad17,0 0 14px #21e8ac88; margin-left: 4px }
+h1 { font-size: clamp(38px,5.95vw,82px); line-height: 1.1; letter-spacing: -.065em }
+h1 span, .hero h2, .email { color: var(--blue) }
+.hero h2 { font: 500 clamp(24px,3.1vw,43px)/1.35 var(--mono); letter-spacing: -.045em; margin: 9px 0 20px }
+.cursor { display: inline-block; width: 3px; height: .94em; background: currentColor; vertical-align: -.09em; margin-left: 6px }
+.summary { color: var(--muted); max-width: 490px; font-size: clamp(17px,1.35vw,19px); line-height: 1.65; padding-right: 16px }
+.actions { margin-top: 32px; flex-wrap: wrap; font-size: 15px }
+.actions a { padding: 14px 21px; gap: 9px }
+.actions .primary { color: #061524; background: var(--blue); border-color: transparent }
+.actions .primary:hover { background: #90dfff }
+.actions svg { width: 18px; stroke: currentColor; stroke-width: 2; fill: none }
+section:not(.hero), footer { padding: 52px 0 66px; border-top: 1px solid var(--line) }
+h2 { font-size: clamp(28px,3vw,40px); letter-spacing: -.045em; margin-bottom: 34px }
+h2 span { color: var(--blue); font: 18px var(--mono); letter-spacing: 0; margin-right: 10px }
+.skills { display:grid; grid-template-columns: repeat(2,1fr); gap: 24px }
+.tags, .education { font: 14px var(--mono); color: var(--blue) }
+h3 { font-size: 22px; letter-spacing: -.03em; margin: 7px 0 }
+.skills p { line-height: 1.65; color: var(--muted) }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px }
+.tags span { background: #162c43; border-radius: 5px; padding: 6px 9px }
+.skills { grid-template-columns: repeat(4,1fr) }
+.education, .social { margin-top: 30px }
+.email { font-size: clamp(18px,4vw,48px); letter-spacing: -.04em }
+.social { flex-wrap: wrap }
+@media(max-width: 900px) {
+  main { width: 90% }
+  .actions a { padding: 12px; font-size: 14px }
+  .links { gap: 16px }
+  .skills { grid-template-columns: repeat(2,1fr) }
+}
+@media(max-width: 760px) {
+  .links { display:none }
+  nav { height: 70px }
+  .brand { font-size: 16px }
+  .contact { padding: 8px 12px }
+  .hero { grid-template-columns: 1fr }
+  .hero { padding: 48px 0 16px }
+  .hero::before { inset: 45% -4vw 0 }
+  h1 { font-size: 11.7vw }
+  .hero h2 { font-size: 7vw }
+  .chip { width: min(100%,390px); margin: 16px auto 0 }
+  .actions { gap: 8px }
+  .actions a { padding: 12px 9px; font-size: clamp(12px,3.5vw,15px) }
+  .social { gap: 16px; font-size: 14px }
+  .skills h3 { font-size: 18px }
+  section:not(.hero), footer { padding: 34px 0 }
+}
+@media(prefers-reduced-motion: reduce) { :root { scroll-behavior: auto } }
